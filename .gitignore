@@ -20,6 +20,7 @@ Desktop.ini
 **/temp/
 **/tmp/
 *.eprj*
+!/hardware/eda/rs485-io-board/基于STM32F103CBT6的RS485工业IO控制板.eprj2
 *.epro*
 *.esch*
 *.epcb*
@@ -28,7 +29,6 @@ Desktop.ini
 *.gbr
 *.drl
 *.zip
-/hardware/eda/rs485-io-board/schematic-render/
 /hardware/eda/rs485-io-board/网表-*
 /hardware/manufacturing/*
 !/hardware/manufacturing/README.md
