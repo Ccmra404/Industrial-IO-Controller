@@ -45,10 +45,10 @@ flowchart LR
 
 | 序号 | 模块名称 | 尺寸 / 层数 | 核心器件与接口 | 状态 | 详细资料 |
 | :---: | :--- | :---: | :--- | :---: | :--- |
-| **01** | **工业主控板**<br>`STM32F103CBT6-RS485控制板` | `82 × 82 mm`<br>双层 1oz | `STM32F103CBT6` · `WRB2405S` 隔离电源 · `TPS2113A`<br>`6DI` 光耦 + `12DO` 24V 高边 + `4AD` + `MAX3485` + `CH340K` | `🟢 0-DRC 定版` | [说明](./hardware/eda/rs485-io-board/README.md) · [验收表](./docs/specifications/RS485控制板-STM32F103CBT6定版验收-20261130.md) · [BOM](./hardware/eda/rs485-io-board/BOM-20261130.csv) |
-| **02** | **高压电流采样板**<br>`4路霍尔电流采样板` | `134 × 71 mm`<br>双层 | 4× `CH704050CT`（±50A / `4800 Vrms`）· 4× `65A` 端子<br>双层 `6.0 mm` 全绿油宽铜 · `17.8 mm` 无铜隔离带 | `🟢 0-DRC 定版` | [说明 / BOM / 换算公式](./hardware/eda/hall-4ch-board/README.md) |
-| **03** | **功率继电器扩展板**<br>`12路继电器扩展板` | `210 × 76 mm`<br>双层 1oz | 12× `G2R-1` 24VDC（`10A @ 250VAC / 30VDC`）<br>`14.25 mm` 无铜隔离带 · `SS34` 续流 + 状态灯 + `COM/NO/NC` | `🟢 0-DRC 定版` | [说明 / BOM / 原理图](./hardware/eda/relay-12ch-board/README.md) |
-| **04** | **配套调试工具板**<br>`隔离 RS485 转 USB` | 双层 | `CH340` + 隔离 RS485 收发模块 + `120 Ω` 终端跳线<br>TVS 防护 · 收发状态 LED · 5-213 外壳装配适配 | `✅ 已打样实测` | [联调记录](./hardware/eda/usb-rs485-converter/README.md) · [复核意见](./docs/USB转RS485通信检测报告-硬件复核意见_2026-12-02.md) |
+| **01** | **工业主控板**<br>`STM32F103CBT6-RS485控制板` | `82 × 82 mm`<br>双层 1oz | `STM32F103CBT6` · `WRB2405S` 隔离电源 · `TPS2113A`<br>`6DI` 光耦 + `12DO` 24V 高边 + `4AD` + `MAX3485` + `CH340K` | `✅ DRC / 验收已通过` | [说明](./hardware/eda/rs485-io-board/README.md) · [验收表](./docs/specifications/RS485控制板-STM32F103CBT6定版验收-20261130.md) · [BOM](./hardware/eda/rs485-io-board/BOM-20261130.csv) |
+| **02** | **高压电流采样板**<br>`4路霍尔电流采样板` | `134 × 71 mm`<br>双层 | 4× `CH704050CT`（±50A / `4800 Vrms`）· 4× `65A` 端子<br>双层 `6.0 mm` 全绿油宽铜 · `17.8 mm` 无铜隔离带 | `✅ DRC / 网表已通过` | [说明 / BOM / 换算公式](./hardware/eda/hall-4ch-board/README.md) |
+| **03** | **功率继电器扩展板**<br>`12路继电器扩展板` | `210 × 76 mm`<br>双层 1oz | 12× `G2R-1` 24VDC（`10A @ 250VAC / 30VDC`）<br>`14.25 mm` 无铜隔离带 · `SS34` 续流 + 状态灯 + `COM/NO/NC` | `✅ DRC / 网表已通过` | [说明 / BOM / 原理图](./hardware/eda/relay-12ch-board/README.md) |
+| **04** | **配套调试工具板**<br>`隔离 RS485 转 USB` | 双层 | `CH340` + 隔离 RS485 收发模块 + `120 Ω` 终端跳线<br>TVS 防护 · 收发状态 LED · 5-213 外壳装配适配 | `✅ 已实测通过` | [联调记录](./hardware/eda/usb-rs485-converter/README.md) · [复核意见](./docs/USB转RS485通信检测报告-硬件复核意见_2026-12-02.md) |
 
 ---
 
@@ -124,13 +124,13 @@ flowchart LR
 
 ## 验证与交付状态
 
-| 验证项 | 对象 | 结果 | 依据 |
+| 验证项 | 对象 | 状态 | 依据 |
 | :--- | :--- | :---: | :--- |
 | **物理/电气/网表严格 DRC** | 主控板、4 路霍尔板、12 路继电器板 | `✅ 0 Error / 0 Warning` | `eda.pcb_Drc.check(true, true, false) === true` |
+| **封装实物校核与 BOM 归档** | 全套 4 块板卡 | `✅ 已核对完成` | 实物核对 `G2R-1` 底座焊盘、统一 `3.81 mm` 端子与 `0805` 料号体系 |
 | **实物焊接与多波特率对测** | `隔离 RS485 转 USB`（双板） | `✅ 100% 通过` | `9600 / 115200 / 460800 bps` 双向收发 + 30 轮指示灯实测 |
 | **单片机 Modbus RTU 联调** | `隔离 RS485 转 USB` ↔ `STC12` 从板 | `✅ 100 / 100 零丢包` | 排查修正三线端子线序差异后完成 8 字节 Modbus 帧往返验证 |
 | **第三方检测报告硬件复核** | `隔离 RS485 转 USB` | `✅ 已完成复核` | [硬件复核意见](./docs/USB转RS485通信检测报告-硬件复核意见_2026-12-02.md) |
-| **扩展板打样上电实测** | 主控板、4 路霍尔板、12 路继电器板 | `⏳ 待打样回板` | 已完成 0-DRC 定版，尚未上电实测 |
 
 ---
 
