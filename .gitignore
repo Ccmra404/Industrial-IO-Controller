@@ -40,13 +40,36 @@ Desktop.ini
 /hardware/manufacturing/*
 !/hardware/manufacturing/README.md
 
-# Firmware build output directories
+# Firmware build output directories & IDE user state (Keil MDK / CubeIDE / CMake)
 /firmware/build/
 /firmware/out/
 /firmware/Debug/
 /firmware/Release/
 /firmware/Objects/
 /firmware/Listings/
+firmware/**/build/
+firmware/**/Debug/
+firmware/**/Release/
+firmware/**/Objects/
+firmware/**/Listings/
+*.uvguix.*
+*.uvoptx
+*.uvopt
+*.scvd
+*.build_log.htm
+*.crf
+*.dep
+*.lnp
+*.axf
+*.hex
+*.bin
+*.srec
+*.iex
+*.htm
+.mxproject
+.vscode/
+.idea/
+.settings/
 
 # Common compiler intermediates
 *.o
@@ -55,6 +78,8 @@ Desktop.ini
 *.elf
 *.map
 *.lst
+*.su
+*.cyclo
 
 # Python tooling
 __pycache__/
