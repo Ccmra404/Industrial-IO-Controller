@@ -9,6 +9,7 @@
 ![Isolation](https://img.shields.io/badge/Isolation-24V%20%2F%20100V%20%2F%204800Vrms-2E8B57?style=flat-square)
 ![EDA](https://img.shields.io/badge/EDA-EasyEDA%20Pro-1E90FF?style=flat-square)
 ![DRC](https://img.shields.io/badge/PCB%20DRC-0%20Error%20%2F%200%20Warning-28A745?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
 </div>
 
@@ -128,8 +129,7 @@ flowchart LR
 - 主控板完整引脚/逻辑极性表：[RS485控制板-STM32F103CBT6定版验收-20261130.md](./docs/specifications/RS485控制板-STM32F103CBT6定版验收-20261130.md)
 - 主控板标准 BOM：[BOM-20261130.csv](./hardware/eda/rs485-io-board/BOM-20261130.csv)
 
-## 说明
+## 开源协议与说明
 
 - 4 块板子的 嘉立创EDA 专业版原生工程（原理图 + PCB，`.eprj2` / `.eprj3`）均已归档在 `hardware/eda/` 对应目录下，可直接导入 嘉立创EDA 专业版查看或二次修改。
-- 含个人采购订单/地址的文件不随仓库提交。
-- **公开仓库不等于自动授予开源许可。** 当前仓库未添加 LICENSE；授权方式需由项目维护者确认后再添加。
+- 本仓库基于 **[MIT License](./LICENSE)** 开源，使用时请自行做好高压/强电电气安全评估与测试验证。
