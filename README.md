@@ -1,62 +1,134 @@
-# 基于 STM32F103CBT6 的 RS485 工业 IO 控制板
+<div align="center">
 
-工业多通道 IO 控制器项目仓库，用于集中管理产品需求、硬件设计、嵌入式固件、测试记录和生产资料。
+# 基于 STM32F103CBT6 的工业 RS485 IO 控制与模块化硬件套件
 
-> **项目状态（2026-11-30）：** 主控板（`STM32F103CBT6`，`82 × 82 mm` 双层 1oz）硬件已完成定版并通过实时 DRC **`0 / 0`**，工程文件、标准 BOM 与完整引脚定义已归档，可进入打样与固件开发阶段。
+**1 块主控板 · 2 块强电扩展板 · 1 块 USB-RS485 调试工具板**
 
-## PCB 硬件预览（正反面）
+![MCU](https://img.shields.io/badge/MCU-STM32F103CBT6-03234B?style=flat-square)
+![Bus](https://img.shields.io/badge/Bus-RS485%20%2F%20Modbus%20RTU-007ACC?style=flat-square)
+![Isolation](https://img.shields.io/badge/Isolation-24V%20%2F%20100V%20%2F%204800Vrms-2E8B57?style=flat-square)
+![EDA](https://img.shields.io/badge/EDA-EasyEDA%20Pro-1E90FF?style=flat-square)
+![DRC](https://img.shields.io/badge/PCB%20DRC-0%20Error%20%2F%200%20Warning-28A745?style=flat-square)
 
-| 正面（Top Layer） | 背面（Bottom Layer，实物正视） |
+</div>
+
+面向工业多通道数据采集与大功率开关控制场景设计的模块化硬件系统。通过将 **100V/30A 霍尔电流采样** 与 **12 路 250VAC/10A 继电器** 拆分为独立扩展板，实现强弱电物理分层、主控零返工按需扩展，并统一全套 `3.81 mm` 插拔端子与 `0805` 阻容料号体系。
+
+---
+
+## 系统架构
+
+```mermaid
+flowchart LR
+    PC["上位机 / PC"] <-->|"USB ↔ RS485<br/>(已实测 460.8kbps / Modbus)"| U485["USB-485 转换板<br/>(已打样实测)"]
+    U485 <-->|"RS485 差分总线<br/>(MAX3485 + SM712)"| MAIN["STM32F103CBT6 主控板<br/>82×82 mm · 6DI / 12DO / 4AD"]
+    HALL["4 路霍尔电流采样板<br/>134×71 mm · 100V / 30A"] -->|"4× 0~5V 模拟信号<br/>(AD1~AD4, 10k/10k 分压)"| MAIN
+    MAIN -->|"12× 24V 隔离高边驱动<br/>(OUT1~OUT12, 3.81-2P)"| RELAY["12 路继电器扩展板<br/>210×76 mm · G2R-1 10A/250VAC"]
+```
+
+## 套件总览（2026-12-04）
+
+| 模块 | 尺寸 / 层数 | 核心规格与关键指标 | 当前状态 | 文档 |
+| :--- | :---: | :--- | :---: | :---: |
+| **1. 主控板**<br>`STM32F103CBT6-RS485控制板` | `82 × 82 mm`<br>双层 1oz | `STM32F103CBT6`、24V 隔离供电、`6DI + 12DO + 4AD`、RS485（`MAX3485` + `SM712`）、USB（`CH340K`）+ SWD | 0-DRC 定版，已归档 BOM 与验收文档 | [说明](./hardware/eda/rs485-io-board/README.md) · [验收](./docs/specifications/RS485控制板-STM32F103CBT6定版验收-20261130.md) |
+| **2. 高压电流采样扩展板**<br>`4路霍尔电流采样板` | `134 × 71 mm`<br>双层 | 4 路 `100 V / 30 A` 隔离采样（`CH704050CT` ±50A / 4800 Vrms）、65A 端子 + 双面 `6 mm` 全绿油宽铜 + `17.8 mm` 隔离带 | 物理+网表全项 DRC `0 / 0` 定版（待打样） | [说明与 BOM](./hardware/eda/hall-4ch-board/README.md) |
+| **3. 功率输出扩展板**<br>`12路继电器扩展板` | `210 × 76 mm`<br>双层 1oz | 1×12 工业长条形、`G2R-1` 24VDC（`10 A @ 250 VAC / 30 VDC`）、`14.25 mm` 隔离带、`SS34` 续流 + 状态灯 + `COM/NO/NC` | 物理+网表全项 DRC `0 / 0` 定版（待打样） | [说明与 BOM](./hardware/eda/relay-12ch-board/README.md) |
+| **4. 配套调试工具板**<br>`USB-485转换板` | 双层 | PC 端 USB 转 RS485 差分通信转换，带收发 LED 与 5-213 壳体适配 | **已打样焊接并实测通过**（`9600~460800 bps` & Modbus 100/100 零丢包） | [联调记录](./hardware/eda/usb-rs485-converter/README.md) · [复核意见](./docs/USB转RS485通信检测报告-硬件复核意见_2026-12-02.md) |
+
+---
+
+## 硬件 3D 渲染与 2D 版图预览
+
+### 1. 主控板：`STM32F103CBT6-RS485控制板`（`82 × 82 mm`）
+
+| 3D 正面渲染 | 3D 背面渲染 |
 | :---: | :---: |
+| ![Main 3D Top](./docs/images/main-3d-top.jpg) | ![Main 3D Bottom](./docs/images/main-3d-bottom.jpg) |
+| **2D 正面（Top Layer）** | **2D 背面（Bottom Layer，实物正视）** |
 | ![PCB Top](./docs/images/pcb-top.png) | ![PCB Bottom](./docs/images/pcb-bottom.png) |
 
-### 核心硬件规格速览
+---
 
-- **主控与时钟**：`STM32F103CBT6`（LQFP-48，外部 `8 MHz` 无源晶振 `X1`，顶底层严格无铺铜避让）
-- **电源与隔离**：`24 V` 单路输入（`12 A` 保险 + `P-MOS` 防反接 + `SMBJ33A`）→ `WRB2405S-3WR2` 隔离转 `5 V`；`24GND` 与逻辑 `GND` 保持 `>= 2.4 mm` 严格隔离；`TPS2113A` 双选 `5 V / USB_5V` → `AMS1117-3.3`
-- **工业 IO 与接口**：
-  - **6 路 24 V 光耦隔离输入**（`IN1 ~ IN6`，`LTV-247-G` SOP-16）
-  - **12 路 24 V 光耦 + P-MOS 隔离高边输出**（`OUT1 ~ OUT12`）
-  - **4 路 AD 采样**（`AD1 ~ AD4`，`1/11` 分压，覆盖 `0 ~ 24 V` / 满量程 `36.3 V`）
-  - **RS485 通信**（`MAX3485ESA` + `SM712` ESD + `120 Ω` 可选终端跳线，`A1/B1` 差分等长差 `0.01 mil`）
-  - **USB 调试口**（`CH340K` 3.3V，`UD+/UD-` 差分等长差 `0.03 mil`）+ **SWD 调试口**（`J6`）
-- **快速入口**：
-  - 定版验收与 **STM32 完整引脚/逻辑极性表**：[RS485控制板-STM32F103CBT6定版验收-20261130.md](./docs/specifications/RS485控制板-STM32F103CBT6定版验收-20261130.md)
-  - 硬件方案说明：[hardware/eda/rs485-io-board/README.md](./hardware/eda/rs485-io-board/README.md)（原生 `.eprj2` 工程仅本地保存，不随公开仓库提交）
-  - 全板标准 BOM（38 项）：[BOM-20261130.csv](./hardware/eda/rs485-io-board/BOM-20261130.csv)
+### 2. 高压电流采样扩展板：`4路霍尔电流采样板`（`134 × 71 mm`，100V / 30A）
 
-## 仓库结构
+| 3D 正面渲染 | 3D 背面渲染 |
+| :---: | :---: |
+| ![Hall 3D Top](./docs/images/hall-4ch-3d-top.jpg) | ![Hall 3D Bottom](./docs/images/hall-4ch-3d-bottom.jpg) |
+
+<details>
+<summary>点击展开 2D PCB 走线与隔离带版图</summary>
+
+![Hall 4ch 2D PCB](./docs/images/hall-4ch-pcb.png)
+
+</details>
+
+---
+
+### 3. 功率输出扩展板：`12路继电器扩展板`（`210 × 76 mm`，G2R-1 24VDC）
+
+| 3D 正面渲染 | 2D PCB 版图 |
+| :---: | :---: |
+| ![Relay 3D Top](./docs/images/relay-12ch-3d-top.png) | ![Relay 2D PCB](./docs/images/relay-12ch-pcb.png) |
+
+<details>
+<summary>点击展开 12 路继电器原理图</summary>
+
+![Relay 12ch Schematic](./docs/images/relay-12ch-sch.png)
+
+</details>
+
+---
+
+### 4. 配套通信工具板：`隔离 RS485 转 USB`（已打样焊接并实测通过）
+
+<div align="center">
+
+![USB-RS485 3D](./docs/images/usb-rs485-3d.jpg)
+
+*双板 `9600 / 115200 / 460800 bps` 对测 100% 通过 · 对接单片机从板 Modbus RTU 8B 帧 `100 / 100` 零丢包*
+
+</div>
+
+---
+
+## 核心工程设计亮点
+
+- **多级电源保护与强弱电物理隔离**
+  - 主控板 `24 V` 入口经 `12 A` 保险 + `P-MOS` 防反接 + `SMBJ33A` TVS → `WRB2405S-3WR2` 隔离转 `5 V`；`24GND` 与逻辑 `GND` 保持 `≥ 2.4 mm` 隔离沟；`TPS2113A` 双电源无缝切换 `5 V / USB_5V` → `AMS1117-3.3`。
+  - 霍尔采样板针对 `100 V / 30 A` 直流一次侧，采用 `65 A` 大电流端子 + 双面 `6.0 mm` 实心宽铜（全绿油不开阻焊窗防调试误触）+ **`17.8 mm`** 无铜隔离带；继电器扩展板线圈与触点间保留 **`14.25 mm`** 无铜隔离带。
+- **信号完整性与可制造性（DFM）**
+  - RS485（`MAX3485ESA` + `SM712` ESD + 可选 `120 Ω` 终端）差分等长差 `0.01 mil`；USB（`CH340K`）差分等长差 `0.03 mil`；8 MHz 晶振顶底层严格挖空避让。
+  - 3 块控制/扩展板统一采用 `LAIL-PTB3.81` 2P/3P 弯插接插件与 `0805` 阻容/二极管料号体系，支持免返工即插扩展并大幅压缩 BOM 物料种类。
+  - 全板 45° 钝角倒角走线、全泪滴、过孔盖油、正反面通道与极性丝印、四角 `R = 3 mm` 圆角及 M3 非金属化安装孔。
+- **实测排障闭环**
+  - 完成两块 `USB-485转换板` 实物焊接及 `9600 / 115200 / 460800 bps` 双向对测；联调 `STC12` 单片机从板定位并修正三线端子线序差异，实现 Modbus RTU 8 字节帧 `100 / 100` 零丢包通信。
+
+---
+
+## 仓库目录与快速入口
 
 ```text
 .
-├── .github/
-│   ├── ISSUE_TEMPLATE/       # 缺陷与设计任务模板
-│   └── PULL_REQUEST_TEMPLATE.md
 ├── docs/
-│   ├── images/               # PCB 正反面预览图
-│   ├── specifications/       # 产品需求、引脚定义与定版验收文档
-│   └── README.md
+│   ├── images/                   # 各板 3D 渲染图与 2D PCB/原理图预览
+│   ├── specifications/           # 主控板定版验收与 STM32 完整引脚定义表
+│   └── USB转RS485通信检测报告-硬件复核意见_2026-12-02.md
 ├── hardware/
-│   ├── eda/rs485-io-board/   # 嘉立创定版工程（基于STM32F103CBT6的RS485工业IO控制板.eprj2）、标准 BOM 与硬件说明
-│   └── manufacturing/        # 生产资料目录说明（Gerber 等按需本地导出）
-├── firmware/                 # 嵌入式固件
-├── tests/                    # 测试计划、记录与报告
-├── tools/                    # 辅助脚本与开发工具
-├── CONTRIBUTING.md
-├── ROADMAP.md
+│   ├── eda/
+│   │   ├── rs485-io-board/       # 主控板硬件说明与标准 BOM (38 项)
+│   │   ├── hall-4ch-board/       # 4路霍尔电流采样板说明、BOM 与 ADC 换算公式
+│   │   ├── relay-12ch-board/     # 12路继电器扩展板说明与 BOM
+│   │   └── usb-rs485-converter/  # USB-485 转换板实测记录
+│   └── manufacturing/            # 生产资料目录说明（Gerber 本地按需导出）
+├── firmware/                     # 嵌入式固件
+├── tests/                        # 测试计划与报告
 └── README.md
 ```
 
-## 协作流程
+- 主控板完整引脚/逻辑极性表：[RS485控制板-STM32F103CBT6定版验收-20261130.md](./docs/specifications/RS485控制板-STM32F103CBT6定版验收-20261130.md)
+- 主控板标准 BOM：[BOM-20261130.csv](./hardware/eda/rs485-io-board/BOM-20261130.csv)
 
-1. 在 GitHub Issues 中提出需求、缺陷或设计任务。
-2. 设计变更在独立分支中完成，分支命名和提交规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。
-3. 提交 Pull Request，说明变更原因、影响范围、验证方法和未完成事项。
-4. 硬件变更应检查原理图/ERC、PCB/DRC、器件封装、接口、电源及保护设计。
-5. 固件变更应提供构建方式、测试结果和兼容性说明。
-6. 未完成必要验证的设计不得标记为已验证或可量产。
+## 说明
 
-## 重要说明
-
-- 不要提交密码、访问令牌、私钥、个人采购订单或地址等敏感信息。
+- 原生 `.eprj*` 工程源文件、Gerber 生产包与含个人采购订单的文件均仅保存在本地，不随公开仓库提交。
 - **公开仓库不等于自动授予开源许可。** 当前仓库未添加 LICENSE；授权方式需由项目维护者确认后再添加。
