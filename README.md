@@ -51,14 +51,14 @@ flowchart LR
 
 ### 2. 高压电流采样扩展板：`4路霍尔电流采样板`（`134 × 71 mm`，100V / 30A）
 
-| 3D 正面渲染 | 3D 背面渲染 |
+| 3D 正面渲染 | 2D PCB 版图 |
 | :---: | :---: |
-| ![Hall 3D Top](./docs/images/hall-4ch-3d-top.jpg) | ![Hall 3D Bottom](./docs/images/hall-4ch-3d-bottom.jpg) |
+| ![Hall 3D Top](./docs/images/hall-4ch-3d-top.jpg) | ![Hall 4ch 2D PCB](./docs/images/hall-4ch-pcb.png) |
 
 <details>
-<summary>点击展开 2D PCB 走线与隔离带版图</summary>
+<summary>点击展开 3D 背面渲染（丝印与宽铜隔离带）</summary>
 
-![Hall 4ch 2D PCB](./docs/images/hall-4ch-pcb.png)
+![Hall 3D Bottom](./docs/images/hall-4ch-3d-bottom.jpg)
 
 </details>
 
