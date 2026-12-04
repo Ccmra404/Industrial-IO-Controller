@@ -21,9 +21,16 @@ Desktop.ini
 **/tmp/
 *.eprj*
 !/hardware/eda/rs485-io-board/基于STM32F103CBT6的RS485工业IO控制板.eprj2
+!/hardware/eda/usb-rs485-converter/USB-485转换板.eprj2
+!/hardware/eda/hall-4ch-board/4路霍尔电流采样板/**
+!/hardware/eda/relay-12ch-board/12路继电器扩展板/**
 *.epro*
 *.esch*
+!/hardware/eda/hall-4ch-board/4路霍尔电流采样板/**
+!/hardware/eda/relay-12ch-board/12路继电器扩展板/**
 *.epcb*
+!/hardware/eda/hall-4ch-board/4路霍尔电流采样板/**
+!/hardware/eda/relay-12ch-board/12路继电器扩展板/**
 *.pcb*
 *.sch*
 *.gbr
